@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Design tokens: warm paper background, dark ink text, one clay accent. */
+@theme {
+  --color-paper: #faf9f5;
+  --color-sidebar: #f3f1e9;
+  --color-surface: #ffffff;
+  --color-bubble: #efede3;
+  --color-line: #e3e0d3;
+  --color-ink: #1f1e1d;
+  --color-muted: #6b6a64;
+  --color-clay: #c96442;
+  --color-clay-dark: #a3482b;
+
+  --font-serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Formatting for the assistant's replies, which arrive as Markdown. */
+.reply {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.reply > * + * {
+  margin-top: 0.75em;
+}
+.reply ul,
+.reply ol {
+  padding-left: 1.5em;
+}
+.reply ul {
+  list-style: disc;
+}
+.reply ol {
+  list-style: decimal;
+}
+.reply li + li {
+  margin-top: 0.25em;
+}
+.reply h1,
+.reply h2,
+.reply h3 {
+  font-weight: 600;
+  font-size: 1.15em;
+  margin-top: 1.25em;
+}
+.reply a {
+  color: var(--color-clay-dark);
+  text-decoration: underline;
+}
+.reply code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--color-bubble);
+  border-radius: 0.3em;
+  padding: 0.1em 0.35em;
+}
+.reply pre {
+  background: var(--color-bubble);
+  border-radius: 0.6em;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+}
+.reply pre code {
+  background: none;
+  padding: 0;
+}
+.reply blockquote {
+  border-left: 3px solid var(--color-line);
+  padding-left: 1em;
+  color: var(--color-muted);
+}

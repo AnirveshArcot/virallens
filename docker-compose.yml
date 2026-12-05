@@ -1,0 +1,22 @@
+# Development: `docker compose up`, then open http://localhost:5173
+# Production:  `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`
+# The database is MongoDB Atlas, configured in server/.env.dev (copy server/.env.example).
+services:
+  server:
+    build: ./server
+    env_file: server/.env.dev
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./server/src:/app/src # edits to the source restart the server
+
+  client:
+    build: ./client
+    environment:
+      API_PROXY_TARGET: http://server:4000 # Vite forwards /api to the server container
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client/src:/app/src # edits to the source reload the page
+    depends_on:
+      - server

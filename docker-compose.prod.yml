@@ -1,0 +1,11 @@
+# Production mode on your own machine. Used on top of docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up
+# Only the differences from development are listed here.
+services:
+  server:
+    env_file: !override server/.env.prod
+    command: npm start # no file watching
+
+  client:
+    # Build the static site, then serve the built files (no hot reload).
+    command: sh -c "npm run build && npm run preview -- --port 5173"
