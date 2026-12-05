@@ -7,6 +7,8 @@ An AI customer support chat app. Users sign up, log in, chat with an AI assistan
 - **Database:** MongoDB Atlas (data, original files, vector and full-text search)
 - **AI:** OpenRouter free models (chat and embeddings)
 
+> **Note:** the brief asks for a minimal app, so it is built from as few parts as possible: one database (MongoDB holds the data, uploaded files and search), one AI client, no build step on the server, and plain code instead of frameworks such as LangChain or a job queue.
+
 ## Run it
 
 You need Docker, a MongoDB Atlas cluster (the free tier works) and an OpenRouter API key (free, from https://openrouter.ai/keys).
